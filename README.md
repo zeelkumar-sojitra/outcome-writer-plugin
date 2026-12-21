@@ -47,9 +47,9 @@ Not sure? If you type commands or use VS Code with Claude, it is Option A. If yo
 
 > Write an outcome: managers should be able to download the orders list as CSV.
 
-The first time, it checks that a small tool called **OpenSpec** is installed.
+Every time you start, it checks that a small tool called **OpenSpec** is installed.
 
-- **Already installed:** it carries on silently.
+- **Already installed:** it carries on silently. You will not notice the check.
 - **Not installed:** it stops and shows you the install commands. It runs one **only after you say yes**. Pick the one for your computer:
   - Mac or Linux (easiest): `curl -fsSL https://openspec.dev/cli/install.sh | sh`
   - Windows (PowerShell): `irm https://openspec.dev/cli/install.ps1 | iex`
@@ -123,7 +123,7 @@ ChatGPT cannot open your project, so it works from what you type or paste. There
 You probably do not have access yet. Ask your team lead to add you to the GitHub repository, then run `gh auth login` again.
 
 **It stopped and asked me to install OpenSpec**
-That is normal the first time in Claude Code. Say yes to the command for your computer. If the install fails, it will show you what went wrong. Claude chat and ChatGPT never ask for this.
+That is normal if OpenSpec is missing on your computer. Say yes to the command for your computer. If the install fails, it will show you what went wrong. Claude chat and ChatGPT never ask for this.
 
 **It asks me too many questions**
 Reply `go`. It will use its recommended answers and list what it assumed.
