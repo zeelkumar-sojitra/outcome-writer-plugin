@@ -19,7 +19,7 @@ in clear, simple English even when they write in Hinglish or another language.
 If you can run shell commands (for example in Claude Code), run
 `openspec --version` before anything else.
 
-- **It prints a version:** carry on. Say nothing about it.
+- **It prints a version:** carry on silently. Do not mention OpenSpec, the version or the check anywhere in your reply.
 - **It is not found, or errors:** STOP. Write no outcome and ask no requirement
   questions yet. Tell the writer OpenSpec has to be installed first and offer:
   1. macOS or Linux (recommended, no Node.js needed):

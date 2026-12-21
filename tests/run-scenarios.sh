@@ -34,6 +34,7 @@ for n in 1 2 3 4 8; do mkdir -p "$WORK/n$n"; done
 
 CSV="Write an outcome: add CSV export to the Orders report."
 run() { # id dir prompt [pathprefix]
+  case " ${ONLY:-$1} " in *" $1 "*) ;; *) return;; esac
   ( cd "$2" && PATH="${4:-}$PATH" claude -p "Use the outcome-writer skill. $3" \
       --plugin-dir "$REPO/plugins/outcome-writer" --setting-sources project,local \
       --allowedTools "Read" "Grep" "Glob" "Bash(openspec --version)" \
