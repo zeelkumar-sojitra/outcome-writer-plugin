@@ -87,6 +87,17 @@ else
   fail "$CG missing"
 fi
 
+# (i) committed zip for Claude chat matches the skill
+ZIP=downloads/outcome-writer.zip
+if [ -f "$ZIP" ]; then
+  t=$(mktemp -d)
+  unzip -qo "$ZIP" -d "$t" && diff -rq "$SK" "$t/outcome-writer" 2>&1 | grep -v 'THIRD-PARTY-NOTICES.md' | grep -q . \
+    && fail "$ZIP is out of date: run bash scripts/build-zip.sh"
+  rm -rf "$t"
+else
+  fail "$ZIP missing"
+fi
+
 # (g) official validator, when available
 if command -v claude >/dev/null 2>&1; then
   claude plugin validate . >/dev/null 2>&1 || fail "claude plugin validate . failed"

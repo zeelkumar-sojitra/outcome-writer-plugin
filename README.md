@@ -19,7 +19,7 @@ Update later with `/plugin marketplace update sarvadhi-tools`.
 
 ## Install in Claude chat or the desktop app
 
-1. Get `outcome-writer.zip` (build it with `bash scripts/build-zip.sh`, or ask the repo owner).
+1. Download `downloads/outcome-writer.zip` from this repository (rebuild it with `bash scripts/build-zip.sh` after any change to the skill).
 2. Open Settings, then Capabilities, then Skills, and upload the zip.
 
 ## Before first use (Claude Code only)
