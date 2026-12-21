@@ -1,0 +1,5 @@
+{
+  "name": "outcome-writer",
+  "version": "1.0.0",
+  "description": "Turns a rough requirement into a clear, buildable Outcome using OpenSpec's explore method. Output is copy-paste text; it never writes files."
+}

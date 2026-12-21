@@ -1,0 +1,11 @@
+{
+  "name": "sarvadhi-tools",
+  "owner": { "name": "Sarvadhi" },
+  "plugins": [
+    {
+      "name": "outcome-writer",
+      "source": "./plugins/outcome-writer",
+      "description": "Turns a rough requirement into a clear, buildable Outcome. Asks short questions first, reads the project when one is open, and ends with copy-paste text."
+    }
+  ]
+}
