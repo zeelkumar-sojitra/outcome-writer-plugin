@@ -71,6 +71,11 @@ for h in '## Before you start: OpenSpec check' '## Reading the project (only whe
   grep -qF -- "$h" "$SKILL" 2>/dev/null || fail "SKILL.md missing heading '$h'"
 done
 
+# (f2) read-only limits: commands are restricted and secrets are kept out of searches
+for s in 'The only commands you may run' 'out of every search' '*.pem'; do
+  grep -qF -- "$s" "$SKILL" 2>/dev/null || fail "SKILL.md must contain: $s"
+done
+
 # (g) official validator, when available
 if command -v claude >/dev/null 2>&1; then
   claude plugin validate . >/dev/null 2>&1 || fail "claude plugin validate . failed"

@@ -60,9 +60,11 @@ Do this only when you can read files and a project folder is open, for example
 a developer using Claude Code. Otherwise skip this section; the writer's words
 are enough.
 
-- **Read only.** Open and search files. Never edit anything, run the app or its
-  tests, or run any command that changes something. Never open `.env` files,
-  keys, tokens or other secrets, and never put a secret in the outcome.
+- **Read only.** Open and search files with your file tools. Never edit anything.
+  The only commands you may run are the OpenSpec check and install above: no
+  `cat`, `git`, tests or anything else. Keep `.env*`, key files (`*.pem`,
+  `*.key`), credential files and secrets files out of every search, never open
+  them, and never put a secret in the outcome.
 - Read what relates to the requirement, to learn what happens today: screens,
   roles, messages, limits, existing behaviour. Do not read the whole project.
 - If the project has `openspec/specs` or `openspec/config.yaml`, read them like
