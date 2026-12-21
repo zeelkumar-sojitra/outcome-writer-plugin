@@ -10,6 +10,61 @@ See it in action (pictures and 16 sample chats): https://claude.ai/artifact/MBar
 
 ---
 
+## Quick start (Claude Code)
+
+```mermaid
+flowchart LR
+    A["1. Install OpenSpec<br/>(terminal, once)"] --> B["2. Add the marketplace<br/>(Claude Code, once)"]
+    B --> C["3. Install the plugin<br/>(Claude Code, once)"]
+    C --> D["4. Write your requirement<br/>(every time)"]
+```
+
+Each box below has a copy button in the top right corner. Copy one box, paste it, press Enter, then do the next.
+
+### Step 1. Install OpenSpec (in your normal terminal, not in Claude Code)
+
+Already have it? Run `openspec --version`. If it prints a number, skip to Step 2. If you skip this step, the plugin will stop and offer to install it for you.
+
+**Mac or Linux** (easiest, no extra software needed):
+
+```bash
+curl -fsSL https://openspec.dev/cli/install.sh | sh
+```
+
+**Windows** (PowerShell):
+
+```powershell
+irm https://openspec.dev/cli/install.ps1 | iex
+```
+
+**Any computer with Node.js 22.20 or newer:**
+
+```bash
+npm install -g @fission-ai/openspec@latest
+```
+
+### Step 2. Add the marketplace (type this in Claude Code)
+
+```
+/plugin marketplace add zeelkumar-sojitra/outcome-writer-plugin
+```
+
+### Step 3. Install the plugin (type this in Claude Code)
+
+```
+/plugin install outcome-writer@sarvadhi-tools
+```
+
+### Step 4. Use it (type this in Claude Code)
+
+```
+Write an outcome: managers should be able to download the orders list as CSV.
+```
+
+Using Claude chat or ChatGPT instead? See [Option B](#option-b-claude-chat-or-the-desktop-app) or [Option C](#option-c-chatgpt).
+
+---
+
 ## Who is it for?
 
 - **PMs and BAs**: turn a client email, meeting notes or a one-line idea into a proper ticket.
@@ -34,32 +89,16 @@ Not sure? If you type commands or use VS Code with Claude, it is Option A. If yo
 
 ## Option A: Claude Code
 
-**Before you start:** you need permission to open this GitHub repository (ask your team lead), and you must be signed in to GitHub on your computer. If you are not, open a terminal and run `gh auth login`, then follow the screen.
+The four steps are in the [Quick start](#quick-start-claude-code) at the top. A few extra notes:
 
-**Install (once per computer):** type these two lines in Claude Code, one at a time.
+- **Nothing to ask for.** The repository is public, so you do not need any special access.
+- **OpenSpec is checked every session.** If it is installed, it carries on silently and you will not notice. If it is missing, it stops, shows the three install commands from Step 1, and runs one **only after you say yes**. Then it checks again and starts on your ticket.
+- **Open a project folder first (optional).** It then reads the project's code (it cannot change anything) so it can skip questions the code already answers.
+- **Get updates:**
 
 ```
-/plugin marketplace add zeelkumar-sojitra/outcome-writer-plugin
-/plugin install outcome-writer@sarvadhi-tools
+/plugin marketplace update sarvadhi-tools
 ```
-
-**First use:** in Claude Code, just write what you want, for example:
-
-> Write an outcome: managers should be able to download the orders list as CSV.
-
-Every time you start, it checks that a small tool called **OpenSpec** is installed.
-
-- **Already installed:** it carries on silently. You will not notice the check.
-- **Not installed:** it stops and shows you the install commands. It runs one **only after you say yes**. Pick the one for your computer:
-  - Mac or Linux (easiest): `curl -fsSL https://openspec.dev/cli/install.sh | sh`
-  - Windows (PowerShell): `irm https://openspec.dev/cli/install.ps1 | iex`
-  - Other (needs Node.js 22.20 or newer): `npm install -g @fission-ai/openspec@latest`
-
-  After installing, it checks again and then starts on your ticket.
-
-**Bonus:** if you open a project folder first, it also reads the project's code (it cannot change anything) so it can skip questions the code already answers.
-
-**Get updates:** `/plugin marketplace update sarvadhi-tools`
 
 ---
 
@@ -83,7 +122,7 @@ This is a one-time setup for whoever creates the shared "Outcome Writer" assista
 3. **Instructions:** open `chatgpt/instructions.md` in this repository and paste **all** of it. (It is under ChatGPT's 8,000-character limit.)
 4. **Knowledge:** upload `chatgpt/template-and-example.md`.
 5. Turn **off** Web search, Canvas and Code Interpreter. This assistant should only reply with text.
-6. Share it with **"Only people with a link"**, or invite your teammates. Do not make it public.
+6. Share it with **"Only people with a link"**, or invite your teammates, so it stays inside the team.
 
 ChatGPT cannot open your project, so it works from what you type or paste. There is nothing to install.
 
@@ -120,7 +159,7 @@ ChatGPT cannot open your project, so it works from what you type or paste. There
 ## Common problems
 
 **"I can't install it in Claude Code" or it says the repository was not found**
-You probably do not have access yet. Ask your team lead to add you to the GitHub repository, then run `gh auth login` again.
+Check that you copied both lines exactly, including `zeelkumar-sojitra/outcome-writer-plugin`. The repository is public, so no sign-in is needed. If it still fails, update Claude Code and try again.
 
 **It stopped and asked me to install OpenSpec**
 That is normal if OpenSpec is missing on your computer. Say yes to the command for your computer. If the install fails, it will show you what went wrong. Claude chat and ChatGPT never ask for this.
