@@ -26,3 +26,19 @@ In s1 to s8 the replies started with "OpenSpec is present". The skill said to sa
 - The Windows install option and the "install succeeds, then continue" path were not run (running an
   installer on the test machine was out of scope).
 - ChatGPT, Claude chat and the desktop app were not run; only Claude Code.
+
+## ChatGPT version (2026-12-21)
+
+`chatgpt/instructions.md` is generated from the skill: OpenSpec check and project reading removed, a short
+inline template added, 7,445 characters (limit 8,000, taken from community posts, not OpenAI's own docs).
+It could not be run in ChatGPT itself. Stand-in test: Claude with these instructions as its system prompt
+and the knowledge file beside it.
+
+- Vague-but-clear requirement: 4 numbered questions, recommended options, "Reply go" line. Pass.
+- Requirement plus "go": full Outcome in the Copy and paste layout. Two defects found and fixed: invented
+  columns (rule added to the shared skill) and multi-line acceptance criteria (one-line format added to the
+  inline template). Rerun passes.
+- After the shared-skill change, plugin scenario s5 still passes (no changes in the folder), but its reply
+  once again opened with "OpenSpec is present": the "say nothing" rule is followed most of the time, not always.
+
+Not tested: real ChatGPT behaviour, including whether it opens the knowledge file.

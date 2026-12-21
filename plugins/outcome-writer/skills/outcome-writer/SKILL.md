@@ -162,6 +162,10 @@ the input bundles separate changes and the writer agreed to split it, write one
 complete outcome for each part and say which goes first if one depends on
 another.
 
+Do not invent specifics the writer never gave: column or field lists, exact
+numbers, extra roles. Use a safe default such as "the same columns as the table
+on screen", and list it under Assumptions.
+
 ### 5. Self-check before you output
 
 Fix anything that fails before you show it:

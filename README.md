@@ -36,6 +36,19 @@ checked for; the explore method and the Outcome template are built into the skil
 OpenSpec: https://openspec.dev and https://github.com/Fission-AI/OpenSpec (MIT, see
 THIRD-PARTY-NOTICES.md).
 
+## Set up in ChatGPT (Custom GPT)
+
+The files are in `chatgpt/` and are generated from the Claude skill (`bash scripts/build-chatgpt.sh`),
+so both stay in step. ChatGPT cannot run commands or open a project, so there is no OpenSpec check and no
+code reading: it works from what the writer types or uploads.
+
+1. ChatGPT, Explore GPTs, Create. Open the Configure tab.
+2. Name: `Outcome Writer`. Instructions: paste all of `chatgpt/instructions.md` (it is under the
+   8,000-character limit).
+3. Knowledge: upload `chatgpt/template-and-example.md`.
+4. Turn off Web search, Canvas and Code Interpreter (the GPT must only reply with text).
+5. Share with "Only people with a link" or invite your teammates. Do not publish it publicly.
+
 ## Use it
 
 1. Explain the requirement in the chat in your own words, in any language. Pasting mails, notes,
@@ -60,5 +73,5 @@ The skill only reads, but this makes it a rule for the whole project. Put it in 
 
 ## Develop
 
-`bash scripts/check.sh` validates the repository. `bash tests/run-scenarios.sh` runs the scenario
+`bash scripts/check.sh` validates the repository (including the ChatGPT files). `bash tests/run-scenarios.sh` runs the scenario
 checks described in `tests/scenarios.md`.

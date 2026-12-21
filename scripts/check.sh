@@ -76,6 +76,17 @@ for s in 'The only commands you may run' 'out of every search' '*.pem'; do
   grep -qF -- "$s" "$SKILL" 2>/dev/null || fail "SKILL.md must contain: $s"
 done
 
+# (h) ChatGPT version: generated from the skill, under the 8,000-character limit, no OpenSpec or project reading
+CG=chatgpt/instructions.md
+if [ -f "$CG" ]; then
+  [ "$(wc -m < "$CG")" -le 8000 ] || fail "$CG is over 8,000 characters"
+  ! grep -qi 'openspec' "$CG" || fail "$CG must not mention OpenSpec"
+  grep -qF 'Copy and paste' "$CG" || fail "$CG missing the final output format"
+  bash scripts/build-chatgpt.sh --check >/dev/null 2>&1 || fail "chatgpt/ is out of date: run bash scripts/build-chatgpt.sh"
+else
+  fail "$CG missing"
+fi
+
 # (g) official validator, when available
 if command -v claude >/dev/null 2>&1; then
   claude plugin validate . >/dev/null 2>&1 || fail "claude plugin validate . failed"
